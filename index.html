@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>K-Soul Matcher - Find Your K-Vibe Archetype</title>
+  <meta name="description" content="Discover your K-culture aesthetic in a 3-second visual vibe check. Get a downloadable 9:16 Instagram Story card and curated Seoul spots.">
+  
+  <!-- SEO Open Graph Metadata -->
+  <meta property="og:title" content="K-Soul Matcher - K-Vibe Archetype Quiz">
+  <meta property="og:description" content="Discover your K-culture aesthetic in a 3-second visual vibe check. Get a downloadable 9:16 Instagram Story card.">
+  <meta property="og:type" content="website">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Background Ambient Glow -->
+  <div class="ambient-glow">
+    <div class="glow-sphere cyan"></div>
+    <div class="glow-sphere pink"></div>
+    <div class="glow-sphere indigo"></div>
+  </div>
+
+  <!-- Main Mobile-First Application Frame -->
+  <div class="app-frame" id="appFrame">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <span class="edition-tag">VOL. 01 | K-VIBE ARCHETYPE</span>
+      <h1 class="logo">K-SOUL MATCHER</h1>
+    </header>
+
+    <!-- Progress Bar (Visible during quiz) -->
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <!-- Main Screens Container -->
+    <main class="screens-wrapper">
+      
+      <!-- SCREEN 1: QUIZ -->
+      <section class="screen active" id="quizScreen">
+        <div class="question-container">
+          <h2 class="question-title" id="questionTitle">Where is your ideal night spent?</h2>
+          <p class="question-subtitle" id="questionSubtitle">Select the vibe that speaks to your soul.</p>
+        </div>
+        <div class="choices-grid" id="choicesGrid">
+          <!-- Dynamically populated in app.js -->
+        </div>
+      </section>
+
+      <!-- SCREEN 2: MATCHING ANIMATION (LOADING) -->
+      <section class="screen" id="loadingScreen">
+        <div class="loading-box">
+          <div class="loading-mandala">
+            <div class="mandala-ring outer"></div>
+            <div class="mandala-ring middle"></div>
+            <div class="mandala-ring inner"></div>
+            <div class="mandala-core"></div>
+          </div>
+          <h2 class="loading-title">ANALYZING YOUR K-SOUL</h2>
+          <div class="loading-tags" id="loadingTags">#K-Aesthetic</div>
+          <p class="loading-desc">Mapping your visual choices to historical & modern K-culture archetypes...</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULT & DOWNLOAD -->
+      <section class="screen" id="resultScreen">
+        <!-- Downloadable Instagram Story Card Wrapper (9:16 Ratio) -->
+        <div class="card-outer-wrapper">
+          <div class="card-container" id="instagramCard">
+            <div class="card-inner">
+              <div class="card-header">
+                <span class="card-edition">VOL. 01 / EDITION</span>
+                <span class="card-brand">MY K-VIBE ARCHETYPE</span>
+              </div>
+              
+              <div class="card-persona-title" id="personaTitle">THE ROYAL MYSTIC</div>
+              
+              <!-- Hero Image Frame with Badge -->
+              <div class="card-hero-frame">
+                <img id="personaHeroImage" src="" alt="Korean Vibe Hero Aesthetic" loading="lazy" crossorigin="anonymous">
+                <div class="card-badge" id="personaBadge">#DancheongVibe</div>
+              </div>
+              
+              <!-- Description and Info -->
+              <div class="card-info-section">
+                <div class="card-tags" id="personaTags">#TraditionalFantasy #GrandAesthetic</div>
+                <p class="card-desc" id="personaDesc">You carry a majestic aura, drawn to the deep historical mystery, royal court colors, and moonlit ancient architecture.</p>
+              </div>
+
+              <!-- Spec Grid -->
+              <div class="card-specs">
+                <div class="spec-item">
+                  <span class="spec-label">PALETTE</span>
+                  <span class="spec-val" id="specPalette">Deep Celadon</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">BGM</span>
+                  <span class="spec-val" id="specBgm">Fusion Trap</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">SPOT</span>
+                  <span class="spec-val" id="specSpot">Night Palace</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Vibe Stats -->
+              <div class="card-stats">
+                <div class="stat-row">
+                  <span class="stat-label">TRADITION</span>
+                  <div class="stat-bar-outer">
+                    <div class="stat-bar-inner tradition-bar" id="barTradition" style="width: 0%"></div>
+                  </div>
+                  <span class="stat-val" id="statTradition">0%</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">TREND</span>
+                  <div class="stat-bar-outer">
+                    <div class="stat-bar-inner trend-bar" id="barTrend" style="width: 0%"></div>
+                  </div>
+                  <span class="stat-val" id="statTrend">0%</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">CHILL</span>
+                  <div class="stat-bar-outer">
+                    <div class="stat-bar-inner chill-bar" id="barChill" style="width: 0%"></div>
+                  </div>
+                  <span class="stat-val" id="statChill">0%</span>
+                </div>
+              </div>
+
+              <!-- Card Footer with QR Code -->
+              <div class="card-footer">
+                <div class="footer-left">
+                  <div class="footer-tagline">K-SOUL MATCHER</div>
+                  <div class="footer-sub">Curated with Koreana Archive</div>
+                </div>
+                <div class="footer-right">
+                  <!-- Custom SVG Stylized QR Code (crisp, scalable, vector) -->
+                  <svg class="qr-svg" viewBox="0 0 100 100" aria-label="QR Code link to K-Soul Matcher">
+                    <rect width="100" height="100" fill="white" rx="4"/>
+                    <!-- Position Finders -->
+                    <rect x="8" y="8" width="28" height="28" fill="#0f0f12"/>
+                    <rect x="12" y="12" width="20" height="20" fill="white"/>
+                    <rect x="16" y="16" width="12" height="12" fill="#0f0f12"/>
+                    
+                    <rect x="64" y="8" width="28" height="28" fill="#0f0f12"/>
+                    <rect x="68" y="12" width="20" height="20" fill="white"/>
+                    <rect x="72" y="16" width="12" height="12" fill="#0f0f12"/>
+                    
+                    <rect x="8" y="64" width="28" height="28" fill="#0f0f12"/>
+                    <rect x="12" y="68" width="20" height="20" fill="white"/>
+                    <rect x="16" y="72" width="12" height="12" fill="#0f0f12"/>
+                    
+                    <!-- Random Aesthetic QR Pixels -->
+                    <rect x="40" y="8" width="8" height="8" fill="#0f0f12"/>
+                    <rect x="52" y="8" width="8" height="8" fill="#0f0f12"/>
+                    <rect x="44" y="20" width="12" height="8" fill="#0f0f12"/>
+                    <rect x="52" y="28" width="8" height="8" fill="#0f0f12"/>
+                    
+                    <rect x="8" y="44" width="8" height="12" fill="#0f0f12"/>
+                    <rect x="20" y="40" width="12" height="8" fill="#0f0f12"/>
+                    <rect x="28" y="52" width="8" height="8" fill="#0f0f12"/>
+                    
+                    <rect x="44" y="44" width="16" height="16" fill="#0f0f12"/>
+                    <rect x="72" y="44" width="8" height="12" fill="#0f0f12"/>
+                    <rect x="84" y="52" width="8" height="8" fill="#0f0f12"/>
+                    
+                    <rect x="44" y="68" width="8" height="8" fill="#0f0f12"/>
+                    <rect x="56" y="64" width="12" height="8" fill="#0f0f12"/>
+                    <rect x="52" y="76" width="8" height="12" fill="#0f0f12"/>
+                    
+                    <rect x="76" y="72" width="16" height="8" fill="#0f0f12"/>
+                    <rect x="68" y="84" width="8" height="8" fill="#0f0f12"/>
+                    <rect x="84" y="80" width="8" height="12" fill="#0f0f12"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Section -->
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btnShare">
+            <i data-lucide="share-2"></i>
+            <span>📸 Share to Instagram Story</span>
+          </button>
+          <button class="btn btn-secondary" id="btnRestart">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Retake Visual Quiz</span>
+          </button>
+        </div>
+
+        <!-- Post-Experience Retention & Curated Spot Hook -->
+        <div class="retention-section">
+          <div class="divider"></div>
+          
+          <div class="retention-card">
+            <h3 class="section-title">✨ 30-Sec Hidden Story</h3>
+            <p class="story-hook" id="storyHook">The Secret behind BTS M/V's Royal Dancheong Lighting.</p>
+            <a href="#" target="_blank" class="btn btn-accent" id="btnGoogleMaps">
+              <i data-lucide="map-pin"></i>
+              <span id="spotBtnText">📍 Open Spot in Google Maps</span>
+            </a>
+          </div>
+
+          <!-- Email Subscription Form -->
+          <div class="email-collector">
+            <h4>✉️ Get Full Seoul Hotspot Guide</h4>
+            <p>Unlock curated secret locations in Seongsu, Seochon, and beyond.</p>
+            <form id="emailForm" class="email-form">
+              <input type="email" id="emailInput" class="email-input" placeholder="Enter your email address" required>
+              <button type="submit" class="btn btn-submit" id="btnSubmitEmail">
+                <i data-lucide="send"></i>
+              </button>
+            </form>
+            <div class="feedback-msg" id="subscriptionFeedback">
+              <i data-lucide="check-circle-2"></i>
+              <span>Curated guide sent! Check your inbox.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 K-Soul Matcher. Supported by Koreana Archive.</p>
+    </footer>
+
+  </div>
+
+  <!-- html2canvas library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  
+  <!-- JavaScript Code -->
+  <script src="app.js"></script>
+</body>
+</html>
